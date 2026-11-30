@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: whitesmoke;
+  border-bottom: 4px dashed red;
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 80px 16px 16px;
+}
+
+#readout[data-result="pass"] {
+  color: green;
+}
+
+#readout[data-result="fail"] {
+  color: red;
+}
+
+.bottom-button {
+  flex: none;
+  height: 48px;
+  border: 0;
+  background: red;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}

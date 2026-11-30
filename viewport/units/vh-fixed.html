@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixed 100vh overlay</title>
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+  <style>
+    .app { position: fixed; top: 0; left: 0; right: 0; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="content">
+      <p><a href="./">[Viewport Units]</a> ↣ <strong>[Fixed 100vh overlay]</strong></p>
+      <p><code>position: fixed; top: 0; height: 100vh</code>. The red button should sit fully visible above the bottom bar.</p>
+      <pre id="readout"></pre>
+    </div>
+    <button class="bottom-button" type="button">Bottom button</button>
+  </div>
+  <script src="readout.js" data-check-vh-equals-lvh></script>
+</body>
+</html>

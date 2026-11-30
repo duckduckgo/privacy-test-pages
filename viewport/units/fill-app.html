@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>height: 100% app</title>
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .app { height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="content">
+      <p><a href="./">[Viewport Units]</a> ↣ <strong>[height: 100% app]</strong></p>
+      <p>Control: <code>html, body, .app { height: 100% }</code> in a scroll-locked page. The red button should be fully visible.</p>
+      <pre id="readout"></pre>
+    </div>
+    <button class="bottom-button" type="button">Bottom button</button>
+  </div>
+  <script src="readout.js"></script>
+</body>
+</html>

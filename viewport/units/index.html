@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viewport units</title>
+  <link rel="stylesheet" type="text/css" href="../styles.css" />
+</head>
+<body>
+  <p><a href="../../">[Home]</a> ↣ <a href="../">[Viewport Test Cases]</a> ↣ <strong>[Viewport Units]</strong></p>
+  <p>Each page sizes a full-height layout with a different CSS unit, puts a red button at its bottom edge and shows a readout of <code>100vh</code>, <code>100svh</code>, <code>100lvh</code>, <code>100dvh</code> and <code>innerHeight</code>. Per the CSS spec, <code>vh</code> equals the large viewport height (<code>lvh</code>). If a browser gives <code>vh</code> a larger value, layouts sized with <code>vh</code> no longer fit the visible area and the red button ends up hidden or off screen.</p>
+
+  <h2>vh layouts</h2>
+  <p>These fail in a browser where <code>vh</code> equals the full web view height: the red button sits under the bottom bar or off screen, and the readout shows FAIL.</p>
+  <ul>
+    <li><a href="vh-fixed.html">Fixed 100vh overlay</a></li>
+    <li><a href="vh-locked.html">Scroll-locked 100vh app</a></li>
+    <li><a href="vh-scroll.html">Scrolling page with a 100vh section</a></li>
+  </ul>
+
+  <h2>Controls</h2>
+  <p>These do not use <code>vh</code>, so the red button should always be fully visible.</p>
+  <ul>
+    <li><a href="dvh-fixed.html">Fixed 100dvh overlay</a></li>
+    <li><a href="svh-app.html">100svh app</a></li>
+    <li><a href="fill-app.html">height: 100% app</a></li>
+  </ul>
+</body>
+</html>

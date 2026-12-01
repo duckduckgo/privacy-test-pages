@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scrolling page with a 100vh section</title>
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+  <style>
+    .app { height: 100vh; }
+    .after { padding: 16px 16px 400px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="content">
+      <p><a href="./">[Viewport Units]</a> ↣ <strong>[Scrolling page with a 100vh section]</strong></p>
+      <p>A <code>height: 100vh</code> section followed by more content. Scroll down: the red button at the bottom of the section should be reachable and fully visible above the bottom bar.</p>
+      <pre id="readout"></pre>
+    </div>
+    <button class="bottom-button" type="button">Bottom button</button>
+  </div>
+  <p class="after">Content after the 100vh section.</p>
+  <script src="readout.js" data-check-vh-equals-lvh></script>
+</body>
+</html>

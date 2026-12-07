@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  detector-failures
+
+  Detectors that fail at run time, each with a twin that catches the failure with `fails`. The
+  detectors are in server/failure-detectors.js, served as detector-failures.json.
+
+  Load it at: detector-failures.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Detector failures</title>
+<style>
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+.banner { font: 13px/1.4 system-ui, sans-serif; background: #eef1f8; border-bottom: 1px solid #cdd3e0; padding: 6px 16px; color: #334; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+code { font-size: 13px; }
+.fixtures { border: 1px dashed #aaa; padding: 8px 12px; margin: 16px 0; }
+</style>
+<script src="overlay.js" async></script>
+</head>
+<body>
+<div class="banner">Test page: detector-failures.</div>
+<main>
+<h1>Detector failures</h1>
+<p>The <code>detectorFailures</code> detectors read the fixtures below in ways that fail at run time,
+    e.g., <code>only</code> over several items, a value of the wrong type, or a selector the engine rejects.
+    Each one has a <code>_caught</code> twin that wraps the same read in <code>is: { fails: true }</code>, so it holds.
+    With content-scope-scripts from <a href="https://github.com/duckduckgo/content-scope-scripts/pull/3184">#3184</a> on,
+    each failure is recorded as <code>aborted</code>. Before that, most of them are recorded as <code>error</code>,
+    which <code>fails</code> doesn't catch.</p>
+<ol>
+    <li>Add the <code>detectors</code> group from <a href="./detector-failures.json">detector-failures.json</a>
+        under <code>webDetection.settings.detectors</code> in the config under test. It runs only on this page,
+        1s after load and when a breakage report is collected. The <code>_caught</code> events need <code>webEvents</code> on.</li>
+    <li>Turn on debug for this tab, e.g., from the detections panel, and reload.</li>
+    <li>Each auto run sends the debug notification <code>webDetectionAutoRun</code>, with <code>match: "aborted"</code>,
+        <code>failedAt</code> and <code>abortError</code> for a failure. The panel shows the breakage report entries,
+        with <code>errors: { "&lt;path&gt;": "aborted" }</code>, and the <code>_caught</code> events.</li>
+</ol>
+
+<div class="fixtures">
+    <p id="wd-one">One <code>#wd-one</code>.</p>
+    <ul>
+        <li class="wd-many">First <code>.wd-many</code></li>
+        <li class="wd-many">Second <code>.wd-many</code></li>
+        <li class="wd-many">Third <code>.wd-many</code></li>
+    </ul>
+    <p>A root selector read from the page: <code id="wd-bad-root">[</code></p>
+    <p>No element has id <code>wd-none</code>.</p>
+</div>
+
+<h2>What each detector should give</h2>
+<table>
+    <thead><tr><th>Detector</th><th>Expect</th></tr></thead>
+    <tbody id="expected"><tr><td colspan="2">Loading…</td></tr></tbody>
+</table>
+</main>
+<script>
+(async () => {
+    const body = document.getElementById('expected');
+    try {
+        const { group, expected } = await (await fetch('./detector-failures.json')).json();
+        body.replaceChildren(...expected.map(({ id, expect }) => {
+            const row = document.createElement('tr');
+            const name = document.createElement('td');
+            const code = document.createElement('code');
+            code.textContent = `${group}.${id}`;
+            name.append(code);
+            const what = document.createElement('td');
+            what.textContent = expect;
+            row.append(name, what);
+            return row;
+        }));
+    } catch (e) {
+        body.textContent = `Couldn't load the list: ${e}`;
+    }
+})();
+</script>
+</body>
+</html>

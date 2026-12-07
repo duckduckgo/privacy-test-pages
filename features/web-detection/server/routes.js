@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
+const failureDetectors = require('./failure-detectors.js');
 const router = express.Router();
 
 // Helper routes for the web detection pages. The detectors read the navigation and resource
@@ -119,6 +120,11 @@ router.get('/_hang', (req, res) => {
 
 router.get('/_drop', (req, res) => {
     res.destroy();
+});
+
+// The detectors detector-failures.html runs, and what each should give
+router.get('/detector-failures.json', (req, res) => {
+    res.json({ group: failureDetectors.GROUP, detectors: failureDetectors.webDetectionGroup(), expected: failureDetectors.EXPECTED });
 });
 
 // A page with `status` or `delay`. Without either, express.static serves it.

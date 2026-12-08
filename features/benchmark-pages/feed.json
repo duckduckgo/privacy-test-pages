@@ -1,0 +1,24 @@
+{
+    "posts": [
+        { "author": "Maya Okafor", "handle": "mayaonthebay", "text": "The new tram stop by the harbor opened this morning and the queue was already around the corner.", "image": true },
+        { "author": "Tomas Lindqvist", "handle": "tomasl", "text": "Three weeks into the seed library experiment. The tomato drawer is empty, the kale drawer is overflowing.", "image": false },
+        { "author": "Fenmoor Parks", "handle": "fenmoorparks", "text": "Reminder: the lakeside path between the boathouse and the old mill is closed for repairs until Friday.", "image": true },
+        { "author": "Priya Moreau", "handle": "priyamakes", "text": "Finished the bookshelf. Took four weekends, two trips to the hardware store and one very patient neighbor.", "image": true },
+        { "author": "Elliot Tanaka", "handle": "elliot_t", "text": "Hot take: the night bus is the best thing the transit authority has done in a decade.", "image": false },
+        { "author": "Hana Byrne", "handle": "hanabakes", "text": "Rye loaf number six. The crumb is finally where I want it. Recipe in the replies once I write it down.", "image": true },
+        { "author": "Owen Castell", "handle": "owencycles", "text": "Rode the full river trail today, 64 kilometers from Wrenfield to the estuary. Legs are done, heart is full.", "image": true },
+        { "author": "Lucia Novak", "handle": "lucianovak", "text": "Anyone know why the footbridge lights change color on Thursdays? I have walked past them for years and never asked.", "image": false },
+        { "author": "Samir Haddad", "handle": "samirh", "text": "Our school garden harvested 40 kilos of potatoes this term. The kids want to open a chip shop.", "image": true },
+        { "author": "Grace Rowe", "handle": "gracerowe", "text": "Spent the afternoon at the mill museum. The water wheel still turns and it is mesmerizing.", "image": true },
+        { "author": "Jonah Ferreira", "handle": "jonahf", "text": "The weekend market has a stall that only sells different kinds of honey. I bought five jars. No regrets.", "image": true },
+        { "author": "Ines Kowal", "handle": "ineskowal", "text": "Counting birds for the river survey this morning: 31 species before 8am, including two kingfishers.", "image": false },
+        { "author": "Felix Ames", "handle": "felixames", "text": "Painted the shed the exact green of the old ferry. My partner says it looks like a pea. My partner is wrong.", "image": true },
+        { "author": "Nora Quill", "handle": "noraquill", "text": "The library trust is looking for volunteers to sort donated maps. Some of them are older than the town hall.", "image": false },
+        { "author": "Arlo Marsh", "handle": "arlomarsh", "text": "Fog over Holloway Ridge at sunrise. Worth the 5am alarm, just about.", "image": true },
+        { "author": "Wren Okafor", "handle": "wrenwrites", "text": "Chapter twelve is done. The lighthouse keeper finally gets a name, and it took me eight months to pick it.", "image": false },
+        { "author": "Dalia Tanaka", "handle": "daliat", "text": "Swapped my commute to the new bike lane. Twelve minutes faster and I have seen the same heron every day.", "image": true },
+        { "author": "Marrow Bay Weather", "handle": "mbweather", "text": "Light rain clearing by midday, then bright spells. Highs of 17 on the coast, 14 inland.", "image": false },
+        { "author": "Corrow Valley Choir", "handle": "corrowchoir", "text": "Rehearsals start again on Tuesday in the church hall. New voices are always welcome, no audition needed.", "image": true },
+        { "author": "Pellow Green Bakery", "handle": "pellowbakery", "text": "Cinnamon buns are back from Saturday. We made the tray bigger because you asked.", "image": true }
+    ]
+}

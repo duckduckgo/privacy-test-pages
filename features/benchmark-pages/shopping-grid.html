@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outdoor gear - Fenmoor Outfitters</title>
+    <link rel="stylesheet" href="./site.css">
+    <style>
+        .promo { max-width: 1400px; margin: 0 auto; padding: 16px; }
+        .promo img { width: 100%; border-radius: 8px; }
+        /* Keep the promo banner the largest element on phones too, so every browser's LCP is the banner. */
+        @media (max-width: 600px) { .promo img { aspect-ratio: 16 / 7; object-fit: cover; } }
+        .crumbs { max-width: 1400px; margin: 0 auto; padding: 0 16px; font-size: 13px; color: var(--muted); }
+        .shop { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 16px; }
+        @media (max-width: 800px) { .shop { grid-template-columns: minmax(0, 1fr); } .filters { display: none; } }
+        .filters fieldset { border: 0; border-top: 1px solid var(--line); padding: 10px 0; margin: 0; }
+        .filters legend { font-weight: 700; font-size: 14px; padding: 0; }
+        .filters label { display: flex; gap: 6px; align-items: center; font-size: 14px; margin: 4px 0; }
+        .filters .count { color: var(--muted); margin-left: auto; font-size: 12px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .toolbar select { padding: 6px 8px; font: inherit; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+        .product { position: relative; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+        .product img { aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--tint); }
+        .product .brandname { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+        .product .name { color: var(--ink); text-decoration: none; font-weight: 600; }
+        .product .rating { display: flex; align-items: center; gap: 4px; color: #d49a00; font-size: 12px; }
+        .product .rating .icon { width: 14px; height: 14px; }
+        .product .price { font-weight: 700; font-size: 16px; }
+        .product .was { color: var(--muted); text-decoration: line-through; font-weight: 400; margin-left: 6px; font-size: 13px; }
+        .product .badge { position: absolute; top: 8px; left: 8px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 3px; }
+        .product button { margin-top: 4px; padding: 8px; border: 1px solid var(--brand); background: #fff; color: var(--brand); border-radius: 4px; font-weight: 600; }
+        .pager { display: flex; gap: 6px; justify-content: center; margin: 24px 0; }
+        .pager a { padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; }
+        .carousel { display: flex; gap: 16px; overflow-x: auto; max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; }
+        .carousel .product { flex: 0 0 160px; }
+        .chat { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+    </style>
+    <script type="module" src="./shopping-grid.js"></script>
+</head>
+<body>
+</body>
+</html>

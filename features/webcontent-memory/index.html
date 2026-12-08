@@ -25,7 +25,9 @@
         process is killed, then records how many frames it reached. Browsers that inject scripts into every frame
         pay that cost per iframe, so comparing a browser with a plain web view on the same device shows how much
         memory the injected scripts take. The count is saved before each batch, so it survives the kill and the
-        page picks up where it left off after the tab reloads.</p>
+        page picks up where it left off after the tab reloads. With <code>keep</code>, the page removes the oldest
+        frames once more than that many are open, as carousels and widgets that replace their frames do. The
+        counts then include the frames it removed.</p>
 
     <div class="howto">
         <strong>How to run</strong>
@@ -49,7 +51,8 @@
             from a URL, so it gets the scripts a browser injects into real pages],
             <code>frameSrc</code> URL for <code>http</code> frames [<code>frame.html</code> on this origin; use
             <code>https://good.third-party.site/features/webcontent-memory/frame.html</code> for cross-origin
-            frames], <code>cooldown</code> seconds after a kill [65].
+            frames], <code>keep</code> frames open at most, removing the oldest [0 = keep all],
+            <code>cooldown</code> seconds after a kill [65].
         </p>
     </div>
 
@@ -85,6 +88,7 @@
                 batch: numberParam('batch', 10, 1),
                 interval: numberParam('interval', 200, 0),
                 max: numberParam('max', 2000, 1),
+                keep: numberParam('keep', 0, 0),
                 runs: numberParam('runs', 5, 1),
                 cooldown: numberParam('cooldown', 65, 0)
             };
@@ -134,12 +138,15 @@
                 saveState();
             }
 
+            // Frames created in the current run. With `keep`, more frames are created than are open.
+            let created = 0;
+
             function makeFrame () {
                 const frame = document.createElement('iframe');
                 if (config().mode === 'http') {
                     // A unique URL per frame, so each one is a separate load.
                     const url = new URL(config().frameSrc, location.href);
-                    url.searchParams.set('n', framesEl.childElementCount);
+                    url.searchParams.set('n', created);
                     frame.src = url.href;
                     return frame;
                 }
@@ -173,8 +180,12 @@
                 // Save the count before creating the frames, so it survives a kill in the middle of the batch.
                 state.current.frames = target;
                 saveState();
-                while (framesEl.childElementCount < target) {
+                while (created < target) {
                     framesEl.appendChild(makeFrame());
+                    created++;
+                }
+                if (config().keep > 0) {
+                    while (framesEl.childElementCount > config().keep) framesEl.firstElementChild.remove();
                 }
                 render();
                 if (target >= config().max) {
@@ -200,6 +211,7 @@
                     return;
                 }
                 state.current = { frames: 0, startedAt: Date.now() };
+                created = 0;
                 saveState();
                 addBatch();
             }
@@ -213,7 +225,8 @@
             function statusText () {
                 const total = config().runs;
                 if (state.current) {
-                    return `Running: run ${state.runs.length + 1} of ${total}, ${state.current.frames} frames`;
+                    const open = config().keep > 0 ? `, ${framesEl.childElementCount} open` : '';
+                    return `Running: run ${state.runs.length + 1} of ${total}, ${state.current.frames} frames${open}`;
                 }
                 if (state.running) {
                     const wait = Math.max(0, Math.ceil((state.nextRunAt - Date.now()) / 1000));
@@ -231,7 +244,7 @@
                     'WebContent memory benchmark',
                     `label: ${c.label || '(none)'}`,
                     `user agent: ${navigator.userAgent}`,
-                    `settings: mode=${c.mode}${c.mode === 'http' ? ` frameSrc=${c.frameSrc}` : ''} paragraphs=${c.paragraphs} batch=${c.batch} interval=${c.interval}ms max=${c.max} cooldown=${c.cooldown}s`,
+                    `settings: mode=${c.mode}${c.mode === 'http' ? ` frameSrc=${c.frameSrc}` : ''} paragraphs=${c.paragraphs} batch=${c.batch} interval=${c.interval}ms max=${c.max} keep=${c.keep || 'all'} cooldown=${c.cooldown}s`,
                     ...state.runs.map((run, i) => run.outcome === 'killed'
                         ? `run ${i + 1}: killed at ${run.frames} frames (${run.seconds} s)`
                         : `run ${i + 1}: survived ${run.frames} frames (${run.seconds} s)`),

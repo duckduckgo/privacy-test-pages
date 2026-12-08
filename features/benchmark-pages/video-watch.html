@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dusk over Corrow Valley - Pellow</title>
+    <link rel="stylesheet" href="./site.css">
+    <style>
+        .video-masthead .brand { margin-right: 0; }
+        .video-masthead .search { margin: 0 auto; }
+        .video-masthead > a, .video-masthead .menu { color: var(--ink); background: none; border: 0; padding: 0; }
+        @media (max-width: 600px) { .video-masthead .brand { margin-right: auto; } .video-masthead .search { order: 1; flex-basis: 100%; max-width: none; } }
+        .watch { display: grid; grid-template-columns: minmax(0, 1fr) 402px; gap: 24px; max-width: 1720px; margin: 0 auto; padding: 16px; }
+        @media (max-width: 1000px) { .watch { grid-template-columns: minmax(0, 1fr); } }
+        .player { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+        .player video { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .player .bar-wrap { position: absolute; left: 12px; right: 12px; bottom: 44px; height: 4px; background: rgba(255, 255, 255, 0.25); }
+        .player .buffered, .player .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); }
+        .player .buffered { background: rgba(255, 255, 255, 0.45); }
+        .player .fill { background: #e0533a; }
+        .player .controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .player .controls button { background: none; border: 0; color: inherit; padding: 4px; }
+        .player .spacer { flex: 1; }
+        .player .quality { border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+        .video-title { font-size: 20px; line-height: 1.3; margin: 12px 0 8px; }
+        .channel-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .channel-row img { width: 40px; height: 40px; border-radius: 50%; }
+        .channel-name { font-weight: 700; color: var(--ink); text-decoration: none; }
+        .subs { color: var(--muted); font-size: 12px; }
+        .subscribe { padding: 8px 16px; border-radius: 18px; border: 0; background: var(--ink); color: #fff; font-weight: 600; }
+        .video-actions { display: flex; gap: 8px; margin-left: auto; }
+        .video-actions button { padding: 6px 12px; border-radius: 18px; border: 0; background: var(--tint); color: var(--ink); }
+        .description { background: var(--tint); border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 14px; }
+        .description .stats { font-weight: 600; }
+        .description h2 { font-size: 15px; margin: 12px 0 6px; }
+        .chapters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+        .chapter { flex: 0 0 auto; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-align: left; font-size: 13px; }
+        .chapter.current { border-color: var(--accent); background: #fff4e5; }
+        .chapter .at { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+        .tags a { margin-right: 8px; }
+        .shorts h2, .upnext h2 { font-size: 18px; margin: 16px 0 8px; }
+        .shorts-row { display: flex; gap: 12px; overflow-x: auto; }
+        .short { flex: 0 0 160px; display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; font-size: 13px; }
+        .short video { width: 160px; height: 284px; object-fit: cover; border-radius: 10px; background: #000; display: block; }
+        .short .title { font-weight: 600; line-height: 1.3; }
+        .short .views { color: var(--muted); font-size: 12px; }
+        .upnext-head { display: flex; justify-content: space-between; align-items: center; }
+        .upnext-head label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+        .next { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 8px; margin-bottom: 8px; color: var(--ink); text-decoration: none; }
+        .next .thumb { position: relative; }
+        .next .thumb img { width: 168px; height: 94px; object-fit: cover; border-radius: 8px; background: var(--tint); }
+        .next .duration { position: absolute; right: 4px; bottom: 4px; background: rgba(0, 0, 0, 0.8); color: #fff; font-size: 12px; padding: 0 4px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+        .next .meta { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+        .next .title { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .secondary .slot { margin: 0 0 12px; }
+    </style>
+    <script type="module" src="./video-watch.js"></script>
+</head>
+<body>
+</body>
+</html>

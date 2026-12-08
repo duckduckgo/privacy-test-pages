@@ -20,10 +20,10 @@
         site, and unlike live sites it doesn't change between runs: the text, images, frames and requests are
         the same on every load and in every browser. Everything on them, including the places, people, brands
         and stores, is invented, and the images are generated.</p>
-    <p>The pages behave like their real counterparts, not just look like them. The news, shopping and forms
-        pages run third-party scripts the way real sites do (analytics, a tag manager, header bidding, ad
-        verification, identity syncing, session replay, recommendations, A/B testing), and the news and
-        shopping pages render part of the page with a small client-side framework over data held in memory.
+    <p>The pages behave like their real counterparts, not just look like them. The news, shopping, video and
+        forms pages run third-party scripts the way real sites do (analytics, a tag manager, header bidding, ad
+        verification, identity syncing, session replay, recommendations, A/B testing), and the news, shopping
+        and video pages render part of the page with a small client-side framework over data held in memory.
         Code that sites serve themselves, such as real-user monitoring, a bot manager and a payment provider's
         fraud checks, runs in every browser.</p>
     <p>URL parameters change one ingredient at a time, so the same page can also isolate one cost, for example
@@ -89,7 +89,20 @@
                     seconds.</td>
                 <td><code>batch</code> (10), <code>interval</code> ms (3000), <code>max</code> posts (150),
                     <code>keep</code> only the newest N posts (0 = all), <code>embeds</code> a frame every Nth
-                    post (0 = none)</td>
+                    post (0 = none), <code>routes</code>=1 to change the URL and title with every batch after
+                    the first, as single-page apps do</td>
+            </tr>
+            <tr>
+                <td><a href="./video-watch.html">Video watch page</a></td>
+                <td>Video sites, and articles with video</td>
+                <td>A generated 10-second 720p clip that plays muted on a loop for the whole load, with a progress
+                    bar that moves on every frame. The framework renders chapters that follow the playback and an
+                    up-next list from a catalog held in memory, and the player reports watch time to the site.
+                    Header bidding fills 3 ad slots. The page logs how many videos played and how many frames they
+                    decoded and dropped after 10 seconds, since browsers differ in what they let autoplay.</td>
+                <td><code>players</code> playing at once (1; the others play as short previews under the video),
+                    <code>autoplay</code>=0 to leave every video paused on its poster, <code>trackers</code> (18),
+                    <code>catalog</code> videos in memory (600), <code>comments</code> (40)</td>
             </tr>
             <tr>
                 <td><a href="./forms.html">Forms</a></td>
@@ -111,9 +124,12 @@
             <tr>
                 <td><a href="./webrtc-call.html">Video call</a></td>
                 <td>Video call apps</td>
-                <td>A call the page makes to itself over WebRTC, with a canvas as the camera, a generated tone,
-                    chat over a data channel, and stats polled every second.</td>
-                <td><code>participants</code> including you (2)</td>
+                <td>A call the page makes to itself over WebRTC, with a canvas as the camera, a generated tone
+                    that rises and falls like speech, chat over a data channel, and stats polled every second. Each
+                    tile has a speaking-level meter that reads an audio analyser on every frame. Browsers that start
+                    audio only after a tap or click leave it silent, and the page logs whether audio runs.</td>
+                <td><code>participants</code> including you (2), <code>meter</code>=0 to leave out the
+                    speaking-level meters</td>
             </tr>
         </tbody>
     </table>

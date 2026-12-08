@@ -1,28 +1,64 @@
 // Video call: the page calls itself over WebRTC, so it needs no camera, microphone or server. Its own
-// "camera" is an animated canvas and its "microphone" a generated tone. Each extra participant is
-// another pair of peer connections in the page, carrying the same stream and a chat data channel.
-// ?participants=<count including you> (default 2). Some browsers only connect peers in the same page
-// once the page has camera permission; without it the call stays at "connecting" and still runs
-// every WebRTC call up to that point.
+// "camera" is an animated canvas and its "microphone" a generated tone that rises and falls like speech.
+// Each extra participant is another pair of peer connections in the page, carrying the same stream and a
+// chat data channel. Each tile shows a speaking-level meter, read from an audio analyser on every frame,
+// as call apps do.
+// ?participants=<count including you> (default 2) &meter=0 to leave out the speaking-level meters.
+// Some browsers only connect peers in the same page once the page has camera permission; without it the
+// call stays at "connecting" and still runs every WebRTC call up to that point. Browsers that start
+// audio only after a tap or click leave the audio silent, and the meters still read it on every frame.
 import { intParam, createRng, el, append, pick, personName, icon, ICONS, logPageSize } from './common.js';
 
 const participants = Math.min(9, Math.max(2, intParam('participants', 2)));
+const showMeters = intParam('meter', 1) !== 0;
 const rng = createRng(6060);
 const LINES = ['Can everyone see my screen?', 'The tram figures came in this morning.', 'Let’s move the market item to next week.', 'I’ll send the notes after the call.', 'Sounds good to me.', 'Who is taking the survey results?', 'The footbridge repair is on schedule.', 'Quick question about the budget.'];
 
 const messages = el('div', { class: 'messages', 'aria-live': 'polite' });
 const stats = el('span', { class: 'stats', text: 'connecting…' });
 const tiles = el('div', { class: 'tiles' });
+let audio = null;
+try {
+    audio = new AudioContext();
+} catch {
+    // No Web Audio in this browser; the call carries video only.
+}
 
 function tile(name, stream, muted) {
     const video = el('video', { autoplay: true, playsinline: true, muted });
     video.muted = muted;
     video.srcObject = stream;
-    tiles.append(el('div', { class: 'tile' }, video, el('span', { class: 'who', text: name })));
-    return video;
+    const level = showMeters ? el('span', { class: 'level', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')) : null;
+    tiles.append(el('div', { class: 'tile' }, video, el('span', { class: 'who', text: name }), level));
+    return { video, level };
 }
 
-// Local "camera": shapes moving across a canvas.
+// Speaking-level meters: an analyser on each participant's audio, read on every frame.
+const meters = [];
+
+function addMeter(stream, level) {
+    if (!audio || !level || stream.getAudioTracks().length === 0) return;
+    const analyser = audio.createAnalyser();
+    analyser.fftSize = 256;
+    audio.createMediaStreamSource(stream).connect(analyser);
+    meters.push({ analyser, bars: Array.from(level.children), data: new Uint8Array(analyser.frequencyBinCount) });
+}
+
+function drawMeters() {
+    for (const meter of meters) {
+        meter.analyser.getByteFrequencyData(meter.data);
+        let sum = 0;
+        for (const value of meter.data) sum += value;
+        const loudness = sum / meter.data.length / 255;
+        meter.bars.forEach((bar, i) => {
+            bar.style.transform = `scaleY(${Math.max(0.15, Math.min(1, loudness * (i === 1 ? 6 : 4)))})`;
+        });
+    }
+    requestAnimationFrame(drawMeters);
+}
+
+// Local "camera": shapes moving across a canvas. Local "microphone": a tone whose volume rises and falls
+// about three times a second, like syllables.
 function cameraStream() {
     const canvas = el('canvas', { width: 640, height: 360 });
     const ctx = canvas.getContext('2d');
@@ -40,16 +76,21 @@ function cameraStream() {
         ctx.fillText(`Frame ${frame}`, 24, 48);
     }, 33);
     const stream = canvas.captureStream(30);
-    try {
-        const audio = new AudioContext();
+    if (audio) {
         const tone = audio.createOscillator();
+        const voice = audio.createGain();
+        const syllables = audio.createOscillator();
+        const depth = audio.createGain();
         const destination = audio.createMediaStreamDestination();
         tone.frequency.value = 220;
-        tone.connect(destination);
+        voice.gain.value = 0.5;
+        syllables.frequency.value = 3;
+        depth.gain.value = 0.5;
+        syllables.connect(depth).connect(voice.gain);
+        tone.connect(voice).connect(destination);
         tone.start();
+        syllables.start();
         for (const track of destination.stream.getAudioTracks()) stream.addTrack(track);
-    } catch {
-        // No audio in this browser; the call carries video only.
     }
     return stream;
 }
@@ -61,7 +102,8 @@ async function connect(local, index, name) {
     callee.addEventListener('icecandidate', (event) => event.candidate && caller.addIceCandidate(event.candidate).catch(() => {}));
     const remote = tile(name, null, true);
     callee.addEventListener('track', (event) => {
-        remote.srcObject = event.streams[0];
+        remote.video.srcObject = event.streams[0];
+        if (event.track.kind === 'audio') addMeter(event.streams[0], remote.level);
     });
     callee.addEventListener('datachannel', (event) => {
         event.channel.addEventListener('message', (message) => {
@@ -109,7 +151,8 @@ append(document.body, [
 ]);
 
 const local = cameraStream();
-tile('You', local, true);
+addMeter(local, tile('You', local, true).level);
+if (showMeters) requestAnimationFrame(drawMeters);
 const connections = [];
 for (let i = 1; i < participants; i++) connections.push(await connect(local, i, personName(rng)));
 
@@ -123,3 +166,6 @@ setInterval(async () => {
     stats.textContent = `${connections[0].connectionState} · ${Math.round(bytes / 1024)} KB sent · ${pick(rng, ['good', 'good', 'fair'])} connection`;
 }, 1000);
 logPageSize('webrtc-call');
+// Whether the audio runs: browsers that wait for a tap or click leave it suspended, and the meters then
+// read silence.
+console.log('[benchmark-pages] audio', JSON.stringify({ state: audio ? audio.state : 'none', meters: meters.length }));

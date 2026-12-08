@@ -1,6 +1,8 @@
 // Infinite feed: a single-page social app. It fetches posts as JSON and keeps appending them on a timer
 // (and when the end of the feed scrolls into view), so the page's DOM keeps changing for the whole load.
-// ?batch=<posts per fetch>&interval=<ms>&max=<posts>&keep=<posts kept in the DOM, 0 = all>&embeds=<every Nth post embeds a frame, 0 = none>
+// With routes=1 it also changes the URL and the title for every batch after the first, as feeds of short
+// videos and other single-page apps change them without loading a new page.
+// ?batch=<posts per fetch>&interval=<ms>&max=<posts>&keep=<posts kept in the DOM, 0 = all>&embeds=<every Nth post embeds a frame, 0 = none>&routes=1
 import { intParam, createRng, el, append, pick, between, icon, ICONS, crossSiteFrame, logPageSize, WORDS } from './common.js';
 
 const options = {
@@ -9,6 +11,7 @@ const options = {
     max: intParam('max', 150),
     keep: intParam('keep', 0),
     embeds: intParam('embeds', 0),
+    routes: intParam('routes', 0),
 };
 const rng = createRng(555);
 const feed = el('div', { class: 'posts' });
@@ -61,6 +64,7 @@ async function loadMore() {
         const { posts } = await response.json();
         const fragment = document.createDocumentFragment();
         const count = Math.min(options.batch, options.max - rendered);
+        const first = posts[(page * options.batch) % posts.length];
         for (let i = 0; i < count; i++) {
             fragment.append(post(posts[(page * options.batch + i) % posts.length], rendered));
             rendered++;
@@ -68,6 +72,12 @@ async function loadMore() {
         feed.append(fragment);
         if (options.keep > 0) {
             while (feed.children.length > options.keep) feed.firstElementChild.remove();
+        }
+        if (options.routes && page > 0) {
+            const url = new URL(location.href);
+            url.searchParams.set('post', String(rendered - count));
+            history.pushState({ post: rendered - count }, '', url);
+            document.title = `${first.author} on Holloway`;
         }
         page++;
     } finally {

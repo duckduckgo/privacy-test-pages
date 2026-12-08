@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure card payment</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 4px; font: 15px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #1d232b; }
+        label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+        input { padding: 9px 10px; border: 1px solid #b9c1ca; border-radius: 4px; font: inherit; font-weight: 400; }
+        input[aria-invalid="true"] { border-color: #c4512b; }
+        .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+        .brand { color: #5f6b78; font-size: 12px; }
+    </style>
+    <script type="module" src="./payment.js"></script>
+</head>
+<body>
+    <form id="card" action="#">
+        <label>Card number<input name="cardnumber" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234"></label>
+        <div class="row">
+            <label>Expiry<input name="exp-date" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></label>
+            <label>Security code<input name="cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="CVC"></label>
+            <label>Postal code<input name="postal" autocomplete="postal-code"></label>
+        </div>
+        <div class="brand">Payments processed by an invented provider for browser testing.</div>
+    </form>
+</body>
+</html>

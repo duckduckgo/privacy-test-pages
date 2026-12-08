@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Holloway</title>
+    <link rel="stylesheet" href="./site.css">
+    <style>
+        body { background: var(--tint); }
+        .app { display: grid; grid-template-columns: 220px minmax(0, 600px) 300px; gap: 24px; justify-content: center; padding: 0 16px; }
+        @media (max-width: 1100px) { .app { grid-template-columns: minmax(0, 600px); } .leftnav, .right { display: none; } }
+        .leftnav { position: sticky; top: 0; align-self: start; padding-top: 16px; }
+        .leftnav .brand { display: block; margin-bottom: 16px; font-size: 26px; }
+        .leftnav a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 24px; color: var(--ink); text-decoration: none; font-size: 17px; }
+        .feed { background: var(--paper); border-left: 1px solid var(--line); border-right: 1px solid var(--line); min-height: 100vh; }
+        .feed h1 { font-size: 20px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); z-index: 2; }
+        .compose { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+        .compose img, .post .avatar { width: 44px; height: 44px; border-radius: 50%; }
+        .compose textarea { width: 100%; border: 0; font: inherit; font-size: 18px; resize: none; }
+        .compose button { justify-self: end; grid-column: 2; padding: 8px 18px; border: 0; border-radius: 20px; background: var(--brand); color: #fff; font-weight: 700; }
+        .post { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+        .post .head { display: flex; gap: 6px; font-size: 15px; flex-wrap: wrap; }
+        .post .name { font-weight: 700; }
+        .post .handle, .post time { color: var(--muted); }
+        .post p { margin: 4px 0 8px; }
+        .post .media { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+        .post .actions { display: flex; justify-content: space-between; max-width: 420px; color: var(--muted); margin-top: 8px; }
+        .post .actions button { background: none; border: 0; color: inherit; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 0; }
+        .post iframe { width: 100%; border-radius: 14px; }
+        .right { padding-top: 16px; }
+        .right .box { background: var(--paper); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+        .right h2 { font-size: 19px; margin: 0 0 8px; }
+        .trend { padding: 8px 0; font-size: 14px; }
+        .trend .topic { font-weight: 700; }
+        .follow { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; }
+        .follow img { width: 40px; height: 40px; border-radius: 50%; }
+        .follow button { padding: 6px 14px; border-radius: 16px; border: 0; background: var(--ink); color: #fff; font-weight: 700; }
+        .loading { text-align: center; padding: 16px; color: var(--muted); }
+    </style>
+    <script type="module" src="./infinite-feed.js"></script>
+</head>
+<body>
+</body>
+</html>

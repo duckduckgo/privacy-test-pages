@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Fenmoor Outfitters</title>
+    <link rel="stylesheet" href="./site.css">
+    <style>
+        .checkout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+        @media (max-width: 860px) { .checkout { grid-template-columns: minmax(0, 1fr); } }
+        h1 { font-size: 28px; margin: 0 0 16px; }
+        h2 { font-size: 19px; margin: 0 0 12px; }
+        form, .panel { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; }
+        fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+        legend { font-weight: 700; margin-bottom: 8px; }
+        .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 12px; }
+        label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+        label.inline { flex-direction: row; align-items: center; font-weight: 400; gap: 8px; }
+        input, select, textarea { padding: 9px 10px; border: 1px solid #b9c1ca; border-radius: 4px; font: inherit; font-weight: 400; }
+        button[type="submit"] { padding: 12px 20px; border: 0; border-radius: 4px; background: var(--brand); color: #fff; font-weight: 700; }
+        .summary li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+        .summary ul { list-style: none; margin: 0; padding: 0; }
+        .total { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="topbar"><span>Secure checkout</span><span><a href="#">Help</a> · <a href="#">Returns</a></span></div>
+    <header class="masthead"><a class="brand" href="#">Fenmoor Outfitters</a></header>
+
+    <div class="checkout">
+        <main>
+            <h1>Checkout</h1>
+
+            <form id="sign-in" action="#" method="post">
+                <h2>Sign in for faster checkout</h2>
+                <div class="row">
+                    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+                    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+                </div>
+                <label class="inline"><input type="checkbox" name="remember"> Keep me signed in</label>
+                <p><button type="submit">Sign in</button> <a href="#">Forgot your password?</a></p>
+            </form>
+
+            <form id="create-account" action="#" method="post">
+                <h2>New here? Create an account</h2>
+                <div class="row">
+                    <label>First name<input name="given-name" autocomplete="given-name"></label>
+                    <label>Last name<input name="family-name" autocomplete="family-name"></label>
+                </div>
+                <div class="row">
+                    <label>Email<input type="email" name="new-email" autocomplete="email"></label>
+                    <label>Phone<input type="tel" name="new-phone" autocomplete="tel"></label>
+                </div>
+                <div class="row">
+                    <label>Password<input type="password" name="new-password" autocomplete="new-password"></label>
+                    <label>Confirm password<input type="password" name="confirm-password" autocomplete="new-password"></label>
+                </div>
+                <div class="row">
+                    <label>Birthday<input type="date" name="birthday" autocomplete="bday"></label>
+                </div>
+                <label class="inline"><input type="checkbox" name="news"> Email me about new gear and events</label>
+                <p><button type="submit">Create account</button></p>
+            </form>
+
+            <form id="checkout" action="#" method="post">
+                <fieldset>
+                    <legend>Shipping address</legend>
+                    <div class="row">
+                        <label>Full name<input name="ship-name" autocomplete="shipping name"></label>
+                        <label>Phone<input type="tel" name="ship-phone" autocomplete="shipping tel"></label>
+                    </div>
+                    <div class="row">
+                        <label>Street address<input name="ship-address1" autocomplete="shipping address-line1"></label>
+                        <label>Apartment, suite, etc.<input name="ship-address2" autocomplete="shipping address-line2"></label>
+                    </div>
+                    <div class="row">
+                        <label>City<input name="ship-city" autocomplete="shipping address-level2"></label>
+                        <label>State or region
+                            <select name="ship-region" autocomplete="shipping address-level1">
+                                <option>Choose…</option><option>Corrow</option><option>Eastmere</option><option>Fenmoor</option><option>Holloway</option><option>Marrow</option><option>Tamsin</option><option>Wrenfield</option>
+                            </select>
+                        </label>
+                        <label>Postal code<input name="ship-postal" autocomplete="shipping postal-code"></label>
+                    </div>
+                    <div class="row">
+                        <label>Country
+                            <select name="ship-country" autocomplete="shipping country">
+                                <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Ireland</option><option>Australia</option><option>New Zealand</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Sweden</option>
+                            </select>
+                        </label>
+                        <label>Delivery email<input type="email" name="ship-email" autocomplete="email"></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Billing address</legend>
+                    <label class="inline"><input type="checkbox" name="same-as-shipping" checked> Same as shipping address</label>
+                    <div class="row">
+                        <label>Full name<input name="bill-name" autocomplete="billing name"></label>
+                        <label>Street address<input name="bill-address1" autocomplete="billing address-line1"></label>
+                    </div>
+                    <div class="row">
+                        <label>City<input name="bill-city" autocomplete="billing address-level2"></label>
+                        <label>Postal code<input name="bill-postal" autocomplete="billing postal-code"></label>
+                        <label>Country<input name="bill-country" autocomplete="billing country-name"></label>
+                    </div>
+                </fieldset>
+
+                <fieldset id="payment">
+                    <legend>Payment</legend>
+                    <div class="row">
+                        <label>Card number<input name="cc-number" inputmode="numeric" autocomplete="cc-number"></label>
+                        <label>Name on card<input name="cc-name" autocomplete="cc-name"></label>
+                    </div>
+                    <div class="row">
+                        <label>Expiry month
+                            <select name="cc-exp-month" autocomplete="cc-exp-month">
+                                <option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option>
+                            </select>
+                        </label>
+                        <label>Expiry year
+                            <select name="cc-exp-year" autocomplete="cc-exp-year">
+                                <option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option>
+                            </select>
+                        </label>
+                        <label>Security code<input name="cc-csc" inputmode="numeric" autocomplete="cc-csc"></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Delivery</legend>
+                    <label class="inline"><input type="radio" name="delivery" value="standard" checked> Standard, 3 to 5 days, free</label>
+                    <label class="inline"><input type="radio" name="delivery" value="express"> Express, next day, 9.99</label>
+                    <label class="inline"><input type="radio" name="delivery" value="pickup"> Pick up in store</label>
+                    <label>Delivery notes<textarea name="notes" rows="3"></textarea></label>
+                </fieldset>
+
+                <p><button type="submit">Place order</button></p>
+            </form>
+        </main>
+
+        <aside>
+            <div class="panel summary">
+                <h2>Order summary</h2>
+                <ul>
+                    <li><span>Trail Jacket, Unisex</span><span>149.99</span></li>
+                    <li><span>Wool Socks (3 pairs)</span><span>24.99</span></li>
+                    <li><span>Insulated Bottle</span><span>32.00</span></li>
+                    <li><span>Delivery</span><span>0.00</span></li>
+                </ul>
+                <div class="total"><span>Total</span><span>206.98</span></div>
+            </div>
+
+            <form id="promo" action="#" method="post">
+                <h2>Promo code or gift card</h2>
+                <div class="row">
+                    <label>Promo code<input name="promo" autocomplete="off"></label>
+                </div>
+                <div class="row">
+                    <label>Gift card number<input name="gift-card" inputmode="numeric" autocomplete="off"></label>
+                    <label>PIN<input name="gift-pin" inputmode="numeric" autocomplete="off"></label>
+                </div>
+                <p><button type="submit">Apply</button></p>
+            </form>
+
+            <form id="contact" action="#" method="post">
+                <h2>Questions about your order?</h2>
+                <div class="row">
+                    <label>Name<input name="contact-name" autocomplete="name"></label>
+                    <label>Email<input type="email" name="contact-email" autocomplete="email"></label>
+                </div>
+                <div class="row">
+                    <label>Order number<input name="order-number" autocomplete="off"></label>
+                </div>
+                <label>Message<textarea name="message" rows="4"></textarea></label>
+                <p><button type="submit">Send</button></p>
+            </form>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div><h4>Help</h4><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Repairs</a></li><li><a href="#">Contact us</a></li></ul></div>
+            <div><h4>Stores</h4><ul><li><a href="#">Fenmoor</a></li><li><a href="#">Wrenfield</a></li><li><a href="#">Marrow Bay</a></li><li><a href="#">Eastmere</a></li></ul></div>
+            <div><h4>Newsletter</h4>
+                <form id="newsletter" action="#" method="post" style="border: 0; padding: 0;">
+                    <label>Email<input type="email" name="newsletter-email" autocomplete="email"></label>
+                    <p><button type="submit">Sign up</button></p>
+                </form>
+            </div>
+        </div>
+        <p class="legal">© Fenmoor Outfitters. Every product, brand and store on this page is invented for browser testing.</p>
+    </footer>
+    <script type="module" src="./forms.js"></script>
+</body>
+</html>

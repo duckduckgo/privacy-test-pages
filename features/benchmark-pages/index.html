@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmark pages</title>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.5; margin: 0 auto; max-width: 960px; padding: 1rem; }
+        code { background: #f2f2f2; padding: 0 0.25rem; border-radius: 3px; font-size: 0.9em; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+        th { background: #f7f7f7; }
+        .note { color: #555; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <p><a href="/index.html">[Home]</a> ↣ <strong>[Benchmark pages]</strong></p>
+    <h1>Benchmark pages</h1>
+    <p>Pages for comparing browsers' load speed, memory and CPU use. Each one stands in for a common type of
+        site, and unlike live sites it doesn't change between runs: the text, images, frames and requests are
+        the same on every load and in every browser. Everything on them, including the places, people, brands
+        and stores, is invented, and the images are generated.</p>
+    <p>The pages behave like their real counterparts, not just look like them. The news, shopping and forms
+        pages run third-party scripts the way real sites do (analytics, a tag manager, header bidding, ad
+        verification, identity syncing, session replay, recommendations, A/B testing), and the news and
+        shopping pages render part of the page with a small client-side framework over data held in memory.
+        Code that sites serve themselves, such as real-user monitoring, a bot manager and a payment provider's
+        fraud checks, runs in every browser.</p>
+    <p>URL parameters change one ingredient at a time, so the same page can also isolate one cost, for example
+        <code>news-article.html?trackers=0</code> against <code>news-article.html</code>. Each page logs its
+        element, frame and image counts to the console when it's built and again at the load event.</p>
+
+    <table>
+        <thead>
+            <tr><th>Page</th><th>Stands in for</th><th>What it exercises</th><th>Parameters (default)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="./blank.html">Blank page</a></td>
+                <td>Nothing: the baseline</td>
+                <td>What a browser does on every page, whatever the page contains.</td>
+                <td>None</td>
+            </tr>
+            <tr>
+                <td><a href="./news-article.html">News article</a></td>
+                <td>Large ad-supported news sites</td>
+                <td>About 4,500 elements: an article with video and social embeds from another site, a consent
+                    banner, a long comment thread, and a rail and story grid rendered by the framework from an
+                    archive of articles, with a live ticker and a most-read list that update. Header bidding fills
+                    12 ad slots with cross-site frames, and the other vendors add a recommendations widget.</td>
+                <td><code>frames</code> loaded in every browser (3: the embeds; 15 also fills the ad slots),
+                    <code>trackers</code> (24: 8 vendor scripts, 8 pixels, 8 fetches), <code>consent</code>=rule|cosmetic|heuristic|none
+                    (rule), <code>archive</code> articles in memory (2000), <code>nested</code>=1 to add a frame
+                    inside each frame, <code>paragraphs</code> (24), <code>stories</code> (160),
+                    <code>comments</code> (80)</td>
+            </tr>
+            <tr>
+                <td><a href="./long-article.html">Long reference article</a></td>
+                <td>Large wiki articles</td>
+                <td>About 16,000 elements of densely linked text with citations, tables, a long reference list and
+                    navigation boxes: a lot of text for scripts that scan the page.</td>
+                <td><code>scale</code> in percent (100)</td>
+            </tr>
+            <tr>
+                <td><a href="./consent-banner.html">Consent banner</a></td>
+                <td>European news and shopping sites on a first visit</td>
+                <td>A cookie consent banner on a news home page of about 1,600 elements. <code>rule</code> matches
+                    the autoconsent "Test page CMP" rule, <code>cosmetic</code> its cosmetic rule, and
+                    <code>heuristic</code> has no rule.</td>
+                <td><code>consent</code>=rule|cosmetic|heuristic|none (rule), <code>stories</code> (96)</td>
+            </tr>
+            <tr>
+                <td><a href="./shopping-grid.html">Shopping grid</a></td>
+                <td>Store category and search pages</td>
+                <td>About 1,800 elements: a promo banner that is the largest contentful paint, then filters, a
+                    product grid and a carousel rendered by the framework from a catalog held in memory, which
+                    re-render every second for a deal countdown, price updates and the carousel. A bot manager
+                    and real-user monitoring run from the store's own domain; header bidding fills 3 ad slots,
+                    and the other vendors add a recommendations widget and an A/B test.</td>
+                <td><code>products</code> shown (96), <code>catalog</code> products in memory (4000),
+                    <code>trackers</code> (24), <code>botcheck</code>=0 to skip the bot manager,
+                    <code>nested</code>=1</td>
+            </tr>
+            <tr>
+                <td><a href="./infinite-feed.html">Infinite feed</a></td>
+                <td>Social feeds and other single-page apps</td>
+                <td>Posts fetched as JSON and appended every few seconds, plus timestamps that update, so the DOM
+                    keeps changing. With the defaults it grows from about 350 to about 3,600 elements over 45
+                    seconds.</td>
+                <td><code>batch</code> (10), <code>interval</code> ms (3000), <code>max</code> posts (150),
+                    <code>keep</code> only the newest N posts (0 = all), <code>embeds</code> a frame every Nth
+                    post (0 = none)</td>
+            </tr>
+            <tr>
+                <td><a href="./forms.html">Forms</a></td>
+                <td>Sign-in, account and checkout pages</td>
+                <td>Sign-in, account, address, promo, contact and newsletter forms with standard
+                    <code>autocomplete</code> values, and card fields in a payment provider's cross-site frame
+                    that runs its own fraud checks. Analytics, a tag manager, session replay and identity syncing
+                    run as vendors.</td>
+                <td><code>payment</code>=frame|inline (frame), <code>trackers</code> (12)</td>
+            </tr>
+            <tr>
+                <td><a href="./canvas-app.html">Canvas app</a></td>
+                <td>Map and design apps</td>
+                <td>A map drawn on a canvas that pans and zooms for the whole load, with pixels read back for hit
+                    testing.</td>
+                <td><code>readback</code> ms between pixel reads (1000, 0 = never), <code>export</code>=1 to also
+                    read the whole canvas as an image</td>
+            </tr>
+            <tr>
+                <td><a href="./webrtc-call.html">Video call</a></td>
+                <td>Video call apps</td>
+                <td>A call the page makes to itself over WebRTC, with a canvas as the camera, a generated tone,
+                    chat over a data channel, and stats polled every second.</td>
+                <td><code>participants</code> including you (2)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Frames, trackers and vendors</h2>
+    <p class="note">On privacy-test-pages.site, frames load from <code>good.third-party.site</code>, which serves
+        this same repository from another site. Locally, pages opened on <code>localhost</code> load frames from
+        <code>127.0.0.1</code> and the other way round. Tracker requests always go to
+        <code>bad.third-party.site</code>, the domain the <a href="../../privacy-protections/request-blocking/">request
+        blocking test</a> uses.</p>
+    <p class="note">Vendors start when a tracker script loads: the request blocking test's script on
+        <code>bad.third-party.site</code> calls <code>window.scriptLoadedCallback()</code>, and the page runs one
+        vendor for each script (see <code>vendors.js</code>). A browser that blocks that domain never runs them,
+        just as it never runs real trackers, and the vendors' work happens with the tracker's script on the call
+        stack. This works locally too, since the script is already on the live site.</p>
+</body>
+</html>

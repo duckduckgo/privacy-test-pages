@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedded content</title>
+    <style>
+        body { margin: 0; font: 14px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #1d232b; overflow: hidden; }
+        img { display: block; max-width: 100%; height: auto; }
+        .creative { position: relative; width: 100%; height: 100vh; background: #f3f5f7; }
+        .creative img { width: 100%; height: 100%; object-fit: cover; }
+        .creative .copy { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 255, 255, 0.92); padding: 8px 10px; border-radius: 4px; }
+        .creative button { margin-top: 6px; padding: 6px 12px; border: 0; border-radius: 4px; background: #23456b; color: #fff; font: inherit; }
+        .wide { display: flex; align-items: center; gap: 12px; height: 100vh; padding: 0 12px; background: #eef2f6; }
+        .wide img { height: 100%; width: auto; }
+        .player { position: relative; background: #000; height: 100vh; color: #fff; }
+        .player img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+        .player .controls { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); }
+        .player .bar { height: 4px; background: rgba(255, 255, 255, 0.3); border-radius: 2px; }
+        .player .fill { height: 100%; width: 0; background: #e0533a; border-radius: 2px; }
+        .player .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 24px; }
+        .post { padding: 12px 14px; }
+        .post header { display: flex; gap: 10px; align-items: center; }
+        .post header img { width: 40px; height: 40px; border-radius: 50%; }
+        .post .name { font-weight: 700; }
+        .post .handle { color: #5f6b78; }
+        .post .actions { display: flex; gap: 18px; color: #5f6b78; margin-top: 8px; }
+    </style>
+    <script type="module" src="./frame.js"></script>
+</head>
+<body>
+</body>
+</html>

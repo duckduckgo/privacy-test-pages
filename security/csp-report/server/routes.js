@@ -7,7 +7,7 @@ const cspIds = new Map();
 router.get('/index.html', (req, res) => {
     const id = crypto.randomInt(2 ** 32).toString(16);
     cspIds.set(id, []);
-    // req.protocol is always 'http' on glitch (beause proxy) - let's default to 'https' here (unless localhost)
+    // req.protocol is always 'http' behind the production proxy - let's default to 'https' here (unless localhost)
     const protocol = (req.protocol === 'http' && !req.get('host').startsWith('localhost')) ? 'https' : req.protocol;
     const origin = `${protocol}://${req.get('host')}`;
     const policy = `default-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'nonce-${id}'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; report-uri ${origin}/security/csp-report/csp-report?id=${id}`;
@@ -24,7 +24,7 @@ router.get('/index.html', (req, res) => {
 });
 
 router.post('/csp-report', (req, res) => {
-    // req.protocol is always 'http' on glitch (beause proxy) - let's default to 'https' here (unless localhost)
+    // req.protocol is always 'http' behind the production proxy - let's default to 'https' here (unless localhost)
     const protocol = (req.protocol === 'http' && !req.get('host').startsWith('localhost')) ? 'https' : req.protocol;
     const origin = `${protocol}://${req.get('host')}`;
     const reports = cspIds.get(req.query.id);

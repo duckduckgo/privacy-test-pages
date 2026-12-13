@@ -4,8 +4,6 @@ const app = express();
 const port = process.env.PORT || 3000;
 const host = process.env.HOST || '127.0.0.1';
 const url = require('url');
-const cmd = require('node-cmd');
-const crypto = require('crypto');
 const fs = require('fs');
 const { json } = require('body-parser');
 const https = require('https');
@@ -19,7 +17,7 @@ function fullUrl (req) {
     });
 }
 
-// Start the HTTP server. On Glitch the proxy will forward both HTTP and HTTPS
+// Start the HTTP server. In production, nginx proxies both HTTP and HTTPS
 // traffic to this server.
 const listener = app.listen(port, host, () => {
     console.log(`HTTP Server listening at ${listener.address().address}:${listener.address().port}`);
@@ -137,34 +135,6 @@ app.use(express.static('.', {
         }
     }
 }));
-
-// endpoint for updating the app (https://support.glitch.com/t/tutorial-how-to-auto-update-your-project-with-github/8124)
-app.post('/git', (req, res) => {
-    const hmac = crypto.createHmac('sha1', process.env.SECRET);
-    const sig = 'sha1=' + hmac.update(JSON.stringify(req.body)).digest('hex');
-
-    // don't deploy if push was to a branch other than main
-    if (req.body.ref !== 'refs/heads/main') {
-        return res.sendStatus(204);
-    }
-
-    if (req.headers['x-github-event'] === 'push' && crypto.timingSafeEqual(Buffer.from(sig, 'utf8'), Buffer.from(req.headers['x-hub-signature'], 'utf8'))) {
-        try {
-            fs.chmodSync('git.sh', '777'); /* Fix no perms after updating */
-            cmd.runSync('./git.sh');
-            cmd.runSync('refresh'); // Refresh project
-
-            console.log('> 💚 Deploy successful!');
-
-            return res.sendStatus(200);
-        } catch (e) {
-            console.log('> 💥 Error deploying: ', e);
-            return res.sendStatus(500);
-        }
-    } else {
-        return res.sendStatus(403);
-    }
-});
 
 // dummy websocket server
 const wss = new ws.Server({ server: listener, path: '/block-me/web-socket' });

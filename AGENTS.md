@@ -22,4 +22,4 @@ DuckDuckGo Privacy Test Pages — a collection of static + server-rendered pages
 - `eslint.config.mjs` uses ESM flat config; the `@duckduckgo/eslint-config` package is the base config, with `@html-eslint/eslint-plugin` added for `.html` files.
 - The server binds to `127.0.0.1` by default. Override with `HOST=0.0.0.0` if needed.
 - `PORT` defaults to `3000`; override via `PORT` env var.
-- No `.env` file is used. The only env vars consumed are `PORT`, `HOST`, and `SECRET` (Glitch webhook, not needed for local dev).
+- No `.env` file is used. The only env vars consumed are `PORT` and `HOST`.

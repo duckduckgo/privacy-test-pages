@@ -138,8 +138,8 @@ const surrogates = {
         cleanUp: () => { delete window.ga; }
     },
     redirect: {
-        notes: 'Surrogate served by redirecting the request (e.g. DNR redirect rules), rather than blocking it and injecting the surrogate from a content script.',
-        labels: { loaded: 'redirected', notLoaded: 'not redirected' },
+        notes: 'Surrogate served without load error',
+        labels: { loaded: 'no load error', notLoaded: 'load error or no surrogate' },
         // When a request is redirected, the browser runs the surrogate as the script itself and fires a trusted load
         // event. When it is blocked and the surrogate injected, the element gets an error event and any load event is
         // synthetic (isTrusted === false).

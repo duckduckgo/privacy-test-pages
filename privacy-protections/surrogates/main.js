@@ -17,10 +17,11 @@ function updateTable ({ name, testData, error }) {
     const requestFailExpected = testData.expectedResult === 'failed';
     const requestLoadedColor = requestFailExpected ? RED : GREEN;
     const requestFailedColor = requestFailExpected ? GREEN : RED;
+    const labels = testData.labels || {};
 
     // set default values and colors
     descriptionCell.innerText = testData.notes;
-    testCell.innerText = 'request failed';
+    testCell.innerText = labels.failed || 'request failed';
     testCell.style.backgroundColor = requestFailedColor;
 
     const result = {
@@ -33,10 +34,10 @@ function updateTable ({ name, testData, error }) {
 
         if (testResult) {
             result.loaded = true;
-            testCell.innerText = 'surrogate loaded';
+            testCell.innerText = labels.loaded || 'surrogate loaded';
             testCell.style.backgroundColor = requestLoadedColor;
         } else {
-            testCell.innerText = 'surrogate not loaded';
+            testCell.innerText = labels.notLoaded || 'surrogate not loaded';
         }
     }
 
@@ -135,6 +136,41 @@ const surrogates = {
         delay: true,
         test: checkSurrogate,
         cleanUp: () => { delete window.ga; }
+    },
+    redirect: {
+        notes: 'Surrogate served by redirecting the request (e.g. DNR redirect rules), rather than blocking it and injecting the surrogate from a content script.',
+        labels: { loaded: 'redirected', notLoaded: 'not redirected' },
+        // When a request is redirected, the browser runs the surrogate as the script itself and fires a trusted load
+        // event. When it is blocked and the surrogate injected, the element gets an error event and any load event is
+        // synthetic (isTrusted === false).
+        load: () => new Promise((resolve) => {
+            const s = document.createElement('script');
+            let surrogateLoaded = false;
+            let errored = false;
+            let settleTimer;
+            const settle = () => {
+                clearTimeout(settleTimer);
+                // wait briefly in case both an error and a load event fire
+                settleTimer = setTimeout(() => {
+                    s.remove();
+                    delete window.ga;
+                    resolve(surrogateLoaded && !errored);
+                }, 500);
+            };
+            s.addEventListener('load', (e) => {
+                if (e.isTrusted && checkSurrogate()) {
+                    surrogateLoaded = true;
+                }
+                settle();
+            });
+            s.addEventListener('error', () => {
+                errored = true;
+                settle();
+            });
+            s.src = 'https://google-analytics.com/analytics.js';
+            document.body.appendChild(s);
+        }),
+        expectedResult: 'loaded'
     }
 };
 
